@@ -7,309 +7,259 @@
 <title>Driftmark Shop Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Two fictional shops, one build.
-   REPAIR: warm paper, graphite ink, one signal red. Wide Archivo. Feels like a shop you can trust with your keys.
-   DETAILING: near-black, champagne accent, Instrument Serif. Feels like a studio.
-   Real photography carries both. Motion is small and only on entry or touch. */
+/* Two fictional shops, one build. Meant to read like a real local shop's site, not a template:
+   phone number and hours up top, plain headings, a price list instead of a card grid,
+   photos shown as photos with captions, flat colour, square corners, no effects.
+   REPAIR: white, ink, one shop red. Barlow Condensed caps (road-sign lettering).
+   DETAILING: black and yellow. Saira Semi Condensed. */
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;padding-bottom:calc(72px + env(safe-area-inset-bottom));transition:background .4s,color .4s}
-body[data-site=repair]{--bg:#f5f3ee;--surface:#ffffff;--ink:#14161a;--soft:#5b626a;--line:#dfdbd1;--wash:#ece9e1;--deep:#121417;--deep-rgb:18,20,23;--brand:#e03a1c;--brand-ink:#fff;--accent:#c22f15;--r:16px;--rb:12px;--hbg:rgba(245,243,238,.86);--display:Archivo,Inter,sans-serif}
-body[data-site=detail]{--bg:#0a0d0e;--surface:#12171a;--ink:#f2eee7;--soft:#9ba4a7;--line:#242c30;--wash:#0e1315;--deep:#060809;--deep-rgb:6,8,9;--brand:#dcbd90;--brand-ink:#191307;--accent:#dcbd90;--r:6px;--rb:999px;--hbg:rgba(10,13,14,.82);--display:"Instrument Serif",Georgia,serif;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+body[data-site=repair]{--bg:#fff;--surface:#fff;--ink:#16181b;--soft:#565c63;--line:#d6d6d0;--wash:#f1f1ed;--deep:#16181b;--brand:#c8271a;--brand-dk:#a51e13;--brand-ink:#fff;--accent:#c8271a;--star:#d99a00;--display:"Barlow Condensed",Barlow,sans-serif}
+body[data-site=detail]{--bg:#0d0d0d;--surface:#171717;--ink:#f3f3f0;--soft:#a5a5a0;--line:#2c2c2a;--wash:#141414;--deep:#000;--brand:#ffd400;--brand-dk:#e6bf00;--brand-ink:#111;--accent:#ffd400;--star:#ffd400;--display:"Saira Semi Condensed",Barlow,sans-serif;color-scheme:dark}
 h1,h2,h3,p{margin:0}
-h1,h2{font-family:var(--display);text-wrap:balance}
-[data-site=repair] :is(h1,h2){font-weight:800;font-stretch:112%;letter-spacing:-.035em;line-height:.98}
-[data-site=detail] :is(h1,h2){font-weight:400;letter-spacing:-.02em;line-height:1}
-h1{font-size:clamp(42px,7.2vw,92px)}
-[data-site=detail] h1{font-size:clamp(52px,8.2vw,112px)}
-h2{font-size:clamp(32px,4.6vw,56px)}
-[data-site=detail] h2{font-size:clamp(40px,5.4vw,68px)}
-:is(h1,h2) em{font-style:normal;color:var(--brand)}
-[data-site=detail] :is(h1,h2) em{font-style:italic}
-h3{font:700 19px/1.25 Inter,sans-serif;letter-spacing:-.015em}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance}
+[data-site=repair] :is(h1,h2){text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+[data-site=detail] :is(h1,h2){line-height:1.04;letter-spacing:-.01em}
+h1{font-size:clamp(42px,11.2vw,88px)}
+[data-site=detail] h1{font-size:clamp(33px,8.8vw,66px)}
+h2{font-size:clamp(34px,5vw,52px)}
+[data-site=detail] h2{font-size:clamp(28px,4vw,42px)}
+:is(h1,h2) em{font-style:normal}
+h3{font:700 19px/1.25 Barlow,sans-serif}
 a{color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit}
-.band{padding:clamp(64px,9vw,128px) max(5vw,20px)}
-.wrap{max-width:1240px;margin:0 auto}
-.eyebrow{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:24px;height:1.5px;background:currentColor}
-.sub{margin-top:18px;color:var(--soft);max-width:54ch;font-size:17px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 48px;margin-bottom:clamp(28px,4vw,56px)}
-.head>div{max-width:720px}
-.note{font-size:13px;color:var(--soft);margin-top:20px}
-.tlink{font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border-bottom:1.5px solid var(--brand);padding-bottom:3px;white-space:nowrap}
-.tlink::after{content:"→";transition:transform .25s}
-.tlink:hover::after{transform:translateX(4px)}
+.band{padding:clamp(52px,7vw,96px) max(5vw,20px)}
+.wrap{max-width:1120px;margin:0 auto}
+.sub{margin-top:14px;color:var(--soft);max-width:46ch}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.tlink{font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.tlink:hover{color:var(--accent)}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,88px);align-items:start}
+.side .tlink{display:inline-block;margin-top:20px}
+.headline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;margin-bottom:26px}
+.headline .note{margin:0}
 
 /* demo bar */
-.demo{background:#101114;color:#e9e9e6;padding:7px max(5vw,14px);font-size:13px}
+.demo{background:#101114;color:#e9e9e6;padding:7px max(5vw,14px);font-size:14px}
 .demo .wrap{display:flex;gap:8px 16px;align-items:center;justify-content:space-between}
 .demo b{color:#fff}
-.switch{display:flex;background:#22242a;border-radius:999px;padding:3px;flex:none}
-.switch button{font-weight:600;font-size:13px;border:0;background:none;color:#c9cbd1;padding:0 14px;min-height:34px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.switch{display:flex;background:#22242a;border-radius:6px;padding:3px;flex:none}
+.switch button{font-weight:600;font-size:14px;border:0;background:none;color:#c9cbd1;padding:0 12px;min-height:34px;border-radius:4px;cursor:pointer}
 .switch button[aria-pressed=true]{background:#fff;color:#101114}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:var(--hbg);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);padding:0 max(5vw,20px);border-bottom:1px solid transparent;transition:border-color .3s,background .4s}
-header.stuck{border-color:var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.02em}
-[data-site=detail] .logo{font:400 24px/1 "Instrument Serif",serif;letter-spacing:0}
-.logo svg{width:30px;height:30px;flex:none}
-nav{display:flex;gap:30px;font-size:14.5px;font-weight:500;align-items:center}
-nav a{text-decoration:none;color:var(--soft);transition:color .2s}
-nav a:hover{color:var(--ink)}
-.hcta{display:flex;gap:10px;align-items:center}
-.hphone{font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+/* top strip + header */
+.strip{background:var(--deep);color:#fff;font-size:14.5px;padding:8px max(5vw,20px)}
+[data-site=detail] .strip{background:var(--brand);color:var(--brand-ink);font-weight:500}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
+header{padding:0 max(5vw,20px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px 28px;min-height:76px}
+.logo{text-decoration:none;display:grid;gap:3px;margin-right:auto;font:700 27px/.95 var(--display);padding:12px 0}
+[data-site=repair] .logo{text-transform:uppercase;letter-spacing:.01em}
+[data-site=detail] .logo{font-size:23px;line-height:1}
+.logo small{font:500 13px/1.2 Barlow,sans-serif;color:var(--soft);text-transform:none;letter-spacing:0}
+nav{display:flex;gap:24px;font-size:16px;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
+.hphone{font:700 21px/1 Barlow,sans-serif;text-decoration:none;white-space:nowrap;color:var(--accent)}
+[data-site=detail] .hphone{color:var(--ink)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 26px;border-radius:var(--rb);font:600 16px Inter,sans-serif;letter-spacing:-.01em;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s,border-color .2s}
-.btn.sm{min-height:44px;padding:0 18px;font-size:14.5px}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 10px 28px -12px var(--brand)}
-.btn.primary:hover{box-shadow:0 16px 34px -12px var(--brand)}
-.btn.glass{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.btn.line{border-color:var(--line);color:var(--ink);background:transparent}
-.btn.line:hover{border-color:var(--ink)}
+/* buttons: flat, squared */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 24px;border-radius:4px;font:700 17px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{background:var(--brand-dk)}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+.btn.onink{border-color:#fff;color:#fff;background:transparent}
+.btn.onink:hover{background:#fff;color:#111}
 .btn svg{width:18px;height:18px;flex:none}
-:focus-visible{outline:3px solid #ffbf3c;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:3px}
 
-/* hero */
-.hero{position:relative;isolation:isolate;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--deep)}
-.hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.09)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--deep-rgb),.25) 0%,rgba(var(--deep-rgb),0) 25%,rgba(var(--deep-rgb),.7) 62%,rgba(var(--deep-rgb),.96) 100%)}
-.hero-copy{width:100%;padding:clamp(22px,4vw,56px)}
-.rating{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px 7px 10px;margin-bottom:22px}
-.stars{color:#ffc34d;letter-spacing:1.5px;font-size:14px}
-.hero h1{max-width:13ch}
-.hero .lead{font-size:clamp(16px,1.5vw,19px);max-width:46ch;color:rgba(255,255,255,.84);margin:22px 0 28px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.open{display:flex;align-items:center;gap:9px;font-size:14px;color:rgba(255,255,255,.82);margin-top:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:#3fd17a;box-shadow:0 0 0 4px rgba(63,209,122,.22);flex:none}
-.dot.closed{background:#ff7a6b;box-shadow:0 0 0 4px rgba(255,122,107,.2)}
-.hero-card{display:none}
-.rise>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.rise>:nth-child(2){animation-delay:.08s}.rise>:nth-child(3){animation-delay:.16s}.rise>:nth-child(4){animation-delay:.24s}.rise>:nth-child(5){animation-delay:.32s}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* hero: words first, photo shown as a photo */
+.hero{padding:0 max(5vw,20px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);max-width:38ch;margin:18px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.rating{margin-top:18px;font-size:15.5px;color:var(--soft)}
+.stars{color:var(--star);letter-spacing:1px}
+.hero-media{margin:0 calc(-1*max(5vw,20px));order:-1}
+.hero-media img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:var(--pos,50% 50%)}
 
-[data-site=repair] .hero{margin:10px 10px 0;border-radius:22px;min-height:min(82svh,720px)}
+/* three plain facts under the hero */
+.facts{list-style:none;margin:0 auto;padding:0;max-width:1120px;display:grid}
+.factwrap{padding:0 max(5vw,20px)}
+.facts li{padding:13px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.facts b{color:var(--ink);font-weight:700}
 
-/* trust strip */
-.trust{padding:0 max(5vw,20px)}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
-.trust div{padding:clamp(22px,3vw,38px) 16px clamp(22px,3vw,38px) 0}
-.trust div+div{padding-left:clamp(14px,2.4vw,32px);border-left:1px solid var(--line)}
-.trust b{display:block;font-family:var(--display);font-size:clamp(26px,3.4vw,44px);line-height:1;letter-spacing:-.03em}
-[data-site=repair] .trust b{font-weight:800;font-stretch:112%}
-[data-site=detail] .trust b{font-weight:400;font-size:clamp(32px,4vw,54px);color:var(--brand)}
-.trust span{font-size:13.5px;color:var(--soft);line-height:1.4;display:block;margin-top:10px}
+/* services: a price list, not a card grid */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.list .row:first-child{border-top:2px solid var(--ink)}
+.row p{color:var(--soft);font-size:16px;margin-top:3px;max-width:52ch}
+.row .pr{font-weight:700;white-space:nowrap;text-align:right}
+.row .pr b{font:700 30px/1 var(--display);display:block}
+.row .pr small{display:block;font-size:13.5px;font-weight:500;color:var(--soft);margin-top:4px}
+.row.tier{padding:24px 0}
+.row.tier h3{font:700 26px/1.1 var(--display)}
+.row.tier .meta{font-size:14.5px;margin-top:4px}
+.row.tier ul{margin:10px 0 0;padding:0 0 0 18px;font-size:16px;color:var(--soft)}
+.row.tier li{padding:1px 0}
+.row.tier .tlink{display:inline-block;margin-top:12px}
+.tag{font:700 12.5px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--brand);color:var(--brand-ink);padding:4px 7px 3px;border-radius:2px;margin-left:8px;vertical-align:4px;white-space:nowrap}
+.menu{margin-top:36px}
+.menu h3 small{display:block;color:var(--soft);font-size:15px;font-weight:400;margin-top:4px}
+.menu dl{margin:14px 0 0;columns:2;column-gap:44px}
+.menu dl div{display:flex;align-items:baseline;gap:8px;padding:8px 0;break-inside:avoid;font-size:16px}
+.menu dt{order:0}
+.menu dl div::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--soft);opacity:.6;transform:translateY(-4px)}
+.menu dd{order:2;margin:0;font-weight:700;white-space:nowrap}
 
-/* services */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px 26px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 26px 46px -30px rgba(0,0,0,.45)}
-.card .num{font:600 12px Inter,sans-serif;letter-spacing:.12em;color:var(--accent)}
-.card p{color:var(--soft);font-size:15px}
-.card .price{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--soft)}
-.card .price b{font:700 22px/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
-.card ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:9px;font-size:14.5px}
-.card li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
-.card li::before{content:"";width:18px;height:18px;margin-top:2px;background:var(--accent);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
-:root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
-.card.tier{padding:34px 30px 30px}
-.card.tier h3{font-family:var(--display);font-weight:400;font-size:32px;letter-spacing:-.01em;line-height:1}
-.card.tier .big{font:600 15px Inter,sans-serif;color:var(--soft)}
-.card.tier .big b{font:400 46px/1 var(--display);color:var(--ink);letter-spacing:-.02em;margin-right:6px}
-.card.tier .btn{margin-top:auto}
-.card.feat{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 13%,var(--surface)),var(--surface) 55%);border-color:color-mix(in srgb,var(--brand) 55%,transparent)}
-.tag{position:absolute;top:18px;right:18px;font:600 11px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--brand);color:var(--brand-ink);padding:7px 10px;border-radius:999px}
-.menu{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:24px 48px;align-items:start}
-.menu h3{font-size:15px;letter-spacing:.02em}
-.menu small{display:block;color:var(--soft);font-size:14px;font-weight:400;margin-top:6px;max-width:30ch}
-.menu dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-.menu dl div{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
-.menu dt{flex:1}
-.menu dd{margin:0;font-weight:600;white-space:nowrap}
-
-/* process */
+/* how it goes */
 .proc{background:var(--wash)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.step{padding:26px 24px 4px 0;border-top:1.5px solid var(--ink);position:relative;counter-increment:s}
-.step+.step{padding-left:24px}
-.step::before{content:"0" counter(s);display:block;font-family:var(--display);font-size:44px;line-height:1;margin-bottom:22px;color:var(--accent);letter-spacing:-.03em}
-[data-site=repair] .step::before{font-weight:800;font-stretch:112%}
-.step p{color:var(--soft);font-size:15px;margin-top:8px}
+.steps{margin:0;padding:0 0 0 26px;display:grid;gap:16px;font-size:18px}
+.steps li::marker{font-weight:700;color:var(--accent)}
+.steps li{padding-left:6px;color:var(--soft)}
+.steps b{color:var(--ink)}
 
-/* gallery */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(210px,23vw,320px);gap:16px}
-.shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--deep);margin:0;grid-column:span 7}
-.shot:first-child{grid-column:span 5;grid-row:span 2}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.shot:hover img{transform:scale(1.05)}
-.shot figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.shot figcaption b{font:600 17px Inter,sans-serif;letter-spacing:-.01em}
-.shot figcaption span{font-size:13px;opacity:.8;white-space:nowrap}
+/* photos */
+.shots{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:repeat(2,clamp(200px,22vw,290px)) ;gap:34px 16px}
+.shot{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:7px}
+.shot:first-child{grid-row:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.shot figcaption{font-size:14.5px;color:var(--soft)}
+.shot figcaption b{color:var(--ink);font-weight:600}
 
-/* proof: before/after or sample quote */
-.proof .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
-.checks{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:0}
-.checks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
-.checks li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:3px;background:var(--accent);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
-.checks b{font-weight:600;font-size:17px;letter-spacing:-.01em}
-.checks span{color:var(--soft);grid-column:2;font-size:15px}
-.ba{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--deep);--p:50%;touch-action:pan-y;user-select:none}
+/* proof: sample quote or before/after */
+.proof .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.checks li{border-left:3px solid var(--accent);padding-left:14px}
+.checks b{display:block}
+.checks span{color:var(--soft);font-size:16px}
+.ba{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:4/5;background:var(--deep);--p:50%;touch-action:pan-y;user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;pointer-events:none}
 .ba .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba .before img{filter:saturate(.3) brightness(.86) contrast(.72) sepia(.28) blur(.4px)}
-.ba .before::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 40% 62%,rgba(190,170,140,.34),transparent 70%),radial-gradient(40% 30% at 70% 75%,rgba(170,150,120,.3),transparent 70%),linear-gradient(rgba(150,135,110,.16),rgba(150,135,110,.26))}
-.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
-.ba .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;font:600 18px/46px Inter,sans-serif;text-align:center;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.ba .lab{position:absolute;top:16px;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 11px;border-radius:999px;pointer-events:none}
-.ba .lab.l{left:16px}.ba .lab.r{right:16px}
+.ba .before::after{content:"";position:absolute;inset:0;background:rgba(150,135,110,.24)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--brand);transform:translateX(-1.5px);pointer-events:none}
+.ba .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:4px;background:var(--brand);color:var(--brand-ink);font:700 18px/44px Barlow,sans-serif;text-align:center;transform:translate(-50%,-50%)}
+.ba .lab{position:absolute;top:12px;font:700 12.5px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#000;padding:6px 8px 5px;border-radius:2px;pointer-events:none}
+.ba .lab.l{left:12px}.ba .lab.r{right:12px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.photo{position:relative}
-.photo>img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:68% 50%;border-radius:var(--r)}
-.ticket{position:absolute;right:-18px;bottom:-34px;width:min(330px,82%);background:#fff;color:#14161a;border-radius:18px;padding:18px 20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);font-size:14px}
-.ticket .th{display:flex;justify-content:space-between;font-size:12px;color:#6b7178;margin-bottom:10px}
-.ticket .tr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eceae4}
-.ticket .tt{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding-top:11px}
-.ticket .ok{margin-top:12px;background:#e8f7ee;color:#157a3d;font-weight:600;font-size:13px;border-radius:10px;padding:9px 12px;display:flex;gap:8px;align-items:center}
-.ticket .ok::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+.photo{position:relative;padding-bottom:56px}
+.photo>img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:68% 50%;border-radius:2px}
+.ticket{position:absolute;right:-10px;bottom:0;width:min(310px,84%);background:#fffef8;color:#16181b;border:1px solid #16181b;padding:14px 16px;font-size:15px;transform:rotate(-1.6deg);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.ticket .th{display:flex;justify-content:space-between;font-size:13px;color:#565c63;margin-bottom:6px}
+.ticket .tr{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #b9b9b2}
+.ticket .tt{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding-top:9px}
+.ticket .ok{margin-top:9px;color:#146c36;font-weight:600;font-size:14px}
 
-/* reviews */
+/* reviews: one big, two small, no avatars */
 .rev{background:var(--wash)}
-.score{display:flex;align-items:center;gap:16px}
-.score b{font-family:var(--display);font-size:72px;line-height:.9;letter-spacing:-.04em}
-[data-site=repair] .score b{font-weight:800;font-stretch:112%}
-.score>span{font-size:14px;color:var(--soft);line-height:1.45}
-.score .stars{font-size:18px;display:block}
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;display:flex;flex-direction:column;gap:18px;margin:0}
-.q blockquote{margin:0;font-size:17px;line-height:1.55;letter-spacing:-.01em}
-[data-site=detail] .q blockquote{font:400 23px/1.32 "Instrument Serif",serif;letter-spacing:0}
-.q footer{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14px}
-.av{width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;flex:none}
-.q footer div span{color:var(--soft);display:block;font-size:13px}
+.score{font-size:16px;color:var(--soft)}
+.score b{color:var(--ink);font-size:19px}
+.quotes{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(28px,5vw,64px)}
+.q{margin:0;padding:22px 0;border-top:1px solid var(--line)}
+.q:first-child{grid-row:span 2;border-top:2px solid var(--ink)}
+.q:nth-child(2){border-top:2px solid var(--ink)}
+.q blockquote{margin:0;font-size:17px}
+.q:first-child blockquote{font-size:clamp(21px,2.4vw,27px);line-height:1.35;font-weight:500}
+.q figcaption{margin-top:12px;font-size:15px;color:var(--soft)}
+.q figcaption b{color:var(--ink)}
 
 /* faq */
-.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,6vw,88px);align-items:start}
 details{border-top:1px solid var(--line)}
+details:first-child{border-top:2px solid var(--ink)}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:600;font-size:18px;letter-spacing:-.015em;display:flex;justify-content:space-between;gap:20px;align-items:center}
+summary{list-style:none;cursor:pointer;padding:17px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:14px;height:14px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.8px no-repeat,linear-gradient(currentColor,currentColor) center/1.8px 100% no-repeat;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft);padding:0 40px 24px 0;max-width:60ch}
+summary::after{content:"+";font-weight:500;font-size:24px;line-height:.8;color:var(--accent)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--soft);padding:0 30px 20px 0;max-width:60ch}
 
 /* booking */
-.book{background:var(--deep);color:#fff;position:relative;isolation:isolate;overflow:hidden}
-[data-site=repair] .book{margin:0 10px;border-radius:22px}
-.book::before{content:"";position:absolute;z-index:-1;width:720px;height:720px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 34%,transparent),transparent)}
+.book{background:var(--deep);color:#fff}
+[data-site=detail] .book{background:var(--surface);border-block:1px solid var(--line)}
 .book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.book .eyebrow{color:var(--brand)}
-.book .sub{color:rgba(255,255,255,.72)}
-.contact{margin-top:36px;display:grid;gap:0;font-size:15px}
-.contact a,.contact div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14);text-decoration:none}
-.contact span{color:rgba(255,255,255,.6)}
-.contact b{font-weight:600;text-align:right}
-form{background:#fff;color:#14161a;border-radius:calc(var(--r) + 6px);padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
-[data-site=detail] form{background:#12171a;color:var(--ink);border:1px solid var(--line)}
-label{font-weight:600;font-size:13.5px;display:grid;gap:7px}
-input,select,textarea{font:16px Inter,sans-serif;color:inherit;background:#f6f5f1;border:1.5px solid transparent;border-radius:12px;padding:13px 14px;min-height:52px;width:100%;transition:border-color .2s,background .2s}
-[data-site=detail] :is(input,select,textarea){background:#0b0f10;border-color:var(--line);border-radius:6px}
-:is(input,select,textarea):focus{outline:none;border-color:var(--brand);background:#fff}
-[data-site=detail] :is(input,select,textarea):focus{background:#0b0f10}
+.book .sub{color:rgba(255,255,255,.78)}
+.contact{margin-top:28px;display:grid;font-size:16px}
+.contact a,.contact div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.2);text-decoration:none}
+.contact span{color:rgba(255,255,255,.66)}
+.contact b{font-weight:700;text-align:right}
+form{background:#fff;color:#16181b;border-radius:4px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+[data-site=detail] form{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:17px Barlow,sans-serif;color:inherit;background:#fff;border:1.5px solid #8b9097;border-radius:3px;padding:11px 12px;min-height:50px;width:100%}
+[data-site=detail] :is(input,select,textarea){background:#0d0d0d;border-color:#55554f}
+:is(input,select,textarea):focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
 textarea{min-height:92px;resize:vertical}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.err{color:#c0281f;font-size:14px;min-height:1em}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.err{color:#b3261e;font-size:15px;min-height:1em}
 [data-site=detail] .err{color:#ff9c8f}
-.fine{font-size:12.5px;color:#7b8087;text-align:center}
-.done{display:none;text-align:center;padding:36px 8px}
-.done h3{font-size:24px;margin-bottom:10px}
-.done p{color:#6b7178;margin-bottom:20px}
+.fine{font-size:14px;color:#6b7178}
+.done{display:none;padding:28px 0}
+.done h3{font-size:24px;margin-bottom:8px}
+.done p{color:#565c63;margin-bottom:18px}
 [data-site=detail] .done p{color:var(--soft)}
 
-/* visit */
-.visit .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:28px}
-td{padding:13px 0;border-top:1px solid var(--line)}
+/* hours + map */
+table{width:100%;border-collapse:collapse;font-size:16.5px;margin-top:22px}
+td{padding:10px 0;border-top:1px solid var(--line)}
 td:last-child{text-align:right;white-space:nowrap;color:var(--soft)}
 tr.today td{font-weight:700;color:var(--ink)}
-tr.today td:first-child::after{content:"Today";margin-left:10px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--brand);color:var(--brand-ink);padding:3px 8px;border-radius:999px;vertical-align:2px}
-.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+tr.today td:first-child::after{content:" (today)";font-weight:500;color:var(--accent)}
+.map{border:1px solid var(--line);border-radius:2px;overflow:hidden}
 .map svg{display:block;width:100%;height:auto}
-.map .foot{display:flex;flex-wrap:wrap;gap:8px;padding:18px;border-top:1px solid var(--line)}
-.map .foot span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}
-.addr{color:var(--soft);font-size:14.5px;margin-top:18px}
+.map .foot{padding:14px 16px;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}
+.map .foot b{color:var(--ink)}
+.addr{color:var(--soft);font-size:16px;margin-top:16px}
 
 /* footer */
-.end{background:var(--deep);color:#fff;padding-bottom:28px}
-[data-site=repair] .end{margin-top:clamp(64px,9vw,128px)}
-.end .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;padding-bottom:clamp(40px,6vw,72px);border-bottom:1px solid rgba(255,255,255,.14)}
-.end h2{max-width:14ch}
-.end .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-top:24px;font-size:13.5px;color:rgba(255,255,255,.6)}
+.end{background:var(--deep);color:#fff;padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+[data-site=repair] .end{border-top:6px solid var(--brand)}
+[data-site=detail] .end{border-top:1px solid var(--line)}
+.end .cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:clamp(32px,5vw,56px);border-bottom:1px solid rgba(255,255,255,.2)}
+.end h2{max-width:16ch}
+.end .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;font-size:14.5px;color:rgba(255,255,255,.66)}
 
-/* sticky phone bar */
-.callbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--hbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:21}
-.callbar .btn{flex:1;min-height:50px;padding:0 10px}
-.callbar .btn:first-child{flex:1.35}
-
-/* reveal */
-.js [data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}
-.js [data-r].in{opacity:1;transform:none}
+/* sticky phone bar on phones */
+.callbar{position:fixed;transform:translateY(110%);transition:transform .2s;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:21}
+.callbar.on{transform:none}
+.callbar .btn{flex:1;min-height:52px;padding:0 10px}
+.callbar .btn:first-child{flex:1.3}
 
 @media(min-width:861px){
-  body{padding-bottom:0}.callbar{display:none}
-  [data-site=repair] .hero{margin:14px 14px 0;border-radius:28px}
-  [data-site=repair] .hero::after{background:linear-gradient(90deg,rgba(var(--deep-rgb),.94) 0%,rgba(var(--deep-rgb),.72) 36%,rgba(var(--deep-rgb),.08) 72%),linear-gradient(0deg,rgba(var(--deep-rgb),.5),transparent 40%)}
-  [data-site=repair] .hero-copy{padding:clamp(40px,5vw,72px) calc(max(5vw,(100vw - 1240px)/2) - 14px)}
-  [data-site=repair] .hero-card{display:block;position:absolute;right:calc(max(5vw,(100vw - 1240px)/2) - 14px);bottom:clamp(24px,4vw,56px);width:280px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px;padding:20px;font-size:14px;animation:rise 1s .5s cubic-bezier(.2,.7,.2,1) both}
-  .hero-card small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
-  .hero-card b{display:block;font:700 22px/1.15 Inter,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
-  .hero-card span{opacity:.8}
-  /* detailing: editorial split */
-  [data-site=detail] .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:stretch;background:var(--bg);min-height:min(88svh,820px);padding:0 max(5vw,(100vw - 1240px)/2);gap:clamp(24px,4vw,64px)}
-  [data-site=detail] .hero::after{display:none}
-  [data-site=detail] .hero-copy{order:-1;padding:clamp(40px,6vw,88px) 0;align-self:center}
-  [data-site=detail] .hero-media{position:relative;inset:auto;z-index:0;margin:24px 0;border-radius:var(--r)}
-  [data-site=detail] .hero-card{display:block;position:absolute;right:max(5vw,(100vw - 1240px)/2);bottom:24px;margin:22px;width:250px;background:rgba(10,13,14,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--r);padding:20px;font-size:14px;animation:rise 1s .5s cubic-bezier(.2,.7,.2,1) both}
-  [data-site=detail] .hero-card b{font:400 30px/1.05 "Instrument Serif",serif;letter-spacing:0;color:var(--brand)}
+  .end{padding-bottom:28px}.callbar{display:none}
+  .hero{padding-block:clamp(28px,4vw,48px)}
+  .hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .hero-media{order:0;margin:0 calc(-1*max(5vw,(100vw - 1120px)/2)) 0 0}
+  .hero-media img,[data-site=detail] .hero-media img{aspect-ratio:auto;height:clamp(420px,46vw,600px)}
+  [data-site=detail] .hero-media{order:-1;margin:0 0 0 calc(-1*max(5vw,(100vw - 1120px)/2))}
+  .facts{grid-auto-flow:column;grid-auto-columns:1fr;gap:0 32px;border-bottom:1px solid var(--line)}
+  .facts li{border:0;padding:18px 0}
+  .side{position:sticky;top:24px}
 }
 @media(max-width:860px){
-  nav,.hphone,.dlong{display:none}
-  header .wrap{height:60px}
-  .hero{min-height:min(80svh,680px)}
-  [data-site=detail] .hero{min-height:min(88svh,740px)}
+  nav,#navBook,.dlong{display:none}
+  header .wrap{min-height:66px}
+  .logo{font-size:23px}
+  [data-site=detail] .logo{font-size:20px}
+  .hphone{font-size:18px}
   .hero .btns .btn{flex:1 1 100%}
-  .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .trust div:nth-child(3){padding-left:0;border-left:0}
-  .trust div:nth-child(n+3){border-top:1px solid var(--line)}
-  .cards,.quotes{grid-template-columns:minmax(0,1fr)}
-  .menu,.menu dl,.proof .wrap,.faq .wrap,.book .wrap,.visit .wrap,.row2{grid-template-columns:minmax(0,1fr)}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .step,.step+.step{padding:20px 0 24px 64px}
-  .step::before{position:absolute;left:0;top:20px;font-size:34px}
-  .bento{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;grid-auto-rows:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scrollbar-width:none;gap:12px}
-  .bento::-webkit-scrollbar{display:none}
-  .shot,.shot:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/5;scroll-snap-align:center}
-  .ticket{right:10px;bottom:-44px}
-  .proof .photo{margin-bottom:44px}
-  .proof .wrap>:first-child{order:0}
+  .split,.proof .wrap,.book .wrap,.row2,.quotes{grid-template-columns:minmax(0,1fr)}
+  .menu dl{columns:1}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:18px 10px}
+  .shot:first-child{grid-column:span 2;grid-row:auto}
+  .shot img{aspect-ratio:1/1}
+  .shot:first-child img{aspect-ratio:4/3}
+  .q:nth-child(2){border-top:1px solid var(--line)}
+  .ticket{right:6px}
   .end .cta .btns{width:100%}.end .cta .btn{flex:1 1 100%}
   details p{padding-right:0}
-  summary{font-size:17px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js [data-r]{opacity:1;transform:none}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body data-site="repair">
@@ -322,85 +272,78 @@ tr.today td:first-child::after{content:"Today";margin-left:10px;font:600 11px In
   </div>
 </div></div>
 
+<div class="strip"><div class="wrap"><span id="openText"></span><span id="stripAddr"></span></div></div>
+
 <header id="hdr"><div class="wrap">
-  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/><path id="logoMark" d="" fill="none" stroke="var(--brand-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="shopName"></span></a>
-  <nav aria-label="Sections"><a href="#services" id="navSvc"></a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#visit">Hours &amp; area</a></nav>
-  <div class="hcta"><a class="hphone" id="navCall" href="#"></a><a class="btn primary sm" href="#book" id="navBook"></a></div>
+  <a class="logo" href="#top"><span id="shopName"></span><small id="shopTag"></small></a>
+  <nav aria-label="Sections"><a href="#services" id="navSvc"></a><a href="#work">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Hours</a></nav>
+  <a class="hphone" id="navCall" href="#"></a>
+  <a class="btn primary sm" href="#book" id="navBook"></a>
 </div></header>
 
 <main id="top">
-<section class="hero">
-  <div class="hero-media"><picture><source id="heroD" media="(min-width:861px)" srcset=""><img id="heroM" src="" alt="" fetchpriority="high"></picture></div>
-  <div class="hero-copy rise">
-    <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span id="ratingT"></span></div>
+<section class="hero"><div class="wrap">
+  <div class="hero-copy">
     <h1 id="title"></h1>
     <p class="lead" id="lead"></p>
     <div class="btns">
-      <a class="btn primary" href="#book" id="heroBook"></a>
-      <a class="btn glass" id="callBtn" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><span class="ph"></span></a>
+      <a class="btn primary" id="callBtn" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25c1.1.37 2.3.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Call <span class="ph"></span></a>
+      <a class="btn line" href="#book" id="heroBook"></a>
     </div>
-    <div class="open"><span class="dot" id="dot"></span><span id="openText"></span></div>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <span id="ratingT"></span></p>
   </div>
-  <aside class="hero-card" id="heroCard"></aside>
-</section>
-
-<div class="trust"><div class="wrap" id="trust"></div></div>
-
-<section class="band" id="services"><div class="wrap">
-  <div class="head" data-r>
-    <div><div class="eyebrow" id="svcEyebrow"></div><h2 id="svcTitle"></h2><p class="sub" id="svcLead"></p></div>
-    <a class="tlink" href="#book" id="svcLink"></a>
-  </div>
-  <div class="cards" id="cards"></div>
-  <div class="menu" data-r>
-    <h3><span id="menuTitle"></span><small id="menuNote"></small></h3>
-    <dl id="menu"></dl>
-  </div>
-  <p class="note">Sample services and prices. Your site lists your real ones.</p>
+  <div class="hero-media"><picture><source id="heroD" media="(min-width:861px)" srcset=""><img id="heroM" src="" alt="" fetchpriority="high"></picture></div>
 </div></section>
 
-<section class="band proc"><div class="wrap">
-  <div class="head" data-r><div><div class="eyebrow">How it works</div><h2 id="procTitle"></h2></div></div>
-  <div class="steps" id="steps"></div>
+<div class="factwrap"><ul class="facts" id="trust"></ul></div>
+
+<section class="band" id="services"><div class="wrap split">
+  <div class="side"><h2 id="svcTitle"></h2><p class="sub" id="svcLead"></p><a class="tlink" href="#book" id="svcLink"></a></div>
+  <div>
+    <div class="list" id="cards"></div>
+    <div class="menu">
+      <h3><span id="menuTitle"></span><small id="menuNote"></small></h3>
+      <dl id="menu"></dl>
+    </div>
+    <p class="note">Sample services and prices. Your site lists your real ones.</p>
+  </div>
+</div></section>
+
+<section class="band proc"><div class="wrap split">
+  <div class="side"><h2 id="procTitle"></h2></div>
+  <ol class="steps" id="steps"></ol>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head" data-r>
-    <div><div class="eyebrow" id="workEyebrow"></div><h2 id="workTitle"></h2></div>
-    <p class="sub" style="margin:0;max-width:36ch;font-size:15px">Sample photos. On your site these are your own shop and your own work.</p>
-  </div>
-  <div class="bento" id="shots"></div>
+  <div class="headline"><h2 id="workTitle"></h2><p class="note">Sample photos. On your site these are your own shop and your own work.</p></div>
+  <div class="shots" id="shots"></div>
 </div></section>
 
 <section class="band proof" style="padding-top:0"><div class="wrap" id="proof"></div></section>
 
 <section class="band rev" id="reviews"><div class="wrap">
-  <div class="head" data-r>
-    <div><div class="eyebrow">Reviews</div><h2 id="revTitle"></h2></div>
-    <div class="score"><b id="scoreN"></b><span><span class="stars" aria-hidden="true">★★★★★</span><span id="scoreT"></span></span></div>
-  </div>
+  <div class="headline"><h2 id="revTitle"></h2><p class="score"><b id="scoreN"></b> <span class="stars" aria-hidden="true">★★★★★</span> <span id="scoreT"></span></p></div>
   <div class="quotes" id="quotes"></div>
   <p class="note">Sample reviews for a fictional business. Your site shows your real Google reviews.</p>
 </div></section>
 
-<section class="band faq" id="faq"><div class="wrap">
-  <div data-r><div class="eyebrow">Good to know</div><h2 id="faqTitle"></h2><p class="sub">Still unsure? Call <a id="faqPhone" href="#" style="font-weight:600;color:var(--ink)"></a> and a real person picks up.</p></div>
-  <div id="faqs" data-r></div>
+<section class="band" id="faq"><div class="wrap split">
+  <div class="side"><h2 id="faqTitle"></h2><p class="sub">Something else? Call <a class="tlink" id="faqPhone" href="#"></a> and a real person picks up.</p></div>
+  <div id="faqs"></div>
 </div></section>
 
 <section class="band book" id="book"><div class="wrap">
-  <div data-r>
-    <div class="eyebrow" id="bookEyebrow"></div>
+  <div>
     <h2 id="qTitle"></h2>
     <p class="sub" id="qLead"></p>
     <div class="contact">
       <a id="cPhone" href="#"><span>Call or text</span><b></b></a>
-      <div><span>Reply time</span><b id="cReply"></b></div>
+      <div><span>We reply</span><b id="cReply"></b></div>
       <div><span>Today</span><b id="cToday"></b></div>
     </div>
   </div>
-  <form id="form" novalidate data-r>
-    <div id="fields" style="display:grid;gap:16px">
+  <form id="form" novalidate>
+    <div id="fields" style="display:grid;gap:14px">
       <div class="row2">
         <label>Your name<input id="f-name" autocomplete="name" required></label>
         <label>Phone<input id="f-phone" type="tel" autocomplete="tel" required></label>
@@ -413,7 +356,7 @@ tr.today td:first-child::after{content:"Today";margin-left:10px;font:600 11px In
       <label>Details<textarea id="f-msg"></textarea></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn primary" type="submit" style="width:100%" id="sendBtn"></button>
-      <p class="fine">No spam. We only use your number to reply about this request.</p>
+      <p class="fine">We only use your number to reply about this request.</p>
     </div>
     <div class="done" id="done">
       <h3>Request ready</h3>
@@ -423,14 +366,13 @@ tr.today td:first-child::after{content:"Today";margin-left:10px;font:600 11px In
   </form>
 </div></section>
 
-<section class="band visit" id="visit"><div class="wrap">
-  <div data-r>
-    <div class="eyebrow">Visit</div>
-    <h2>Hours &amp; <em>area</em></h2>
+<section class="band" id="visit"><div class="wrap split">
+  <div>
+    <h2>Hours and area</h2>
     <table id="hours"></table>
     <p class="addr" id="addr"></p>
   </div>
-  <div class="map" data-r>
+  <div class="map">
     <svg id="map" viewBox="0 0 640 380" role="img" aria-label="Map of the service area in Southern Maryland"></svg>
     <div class="foot" id="area"></div>
   </div>
@@ -438,9 +380,9 @@ tr.today td:first-child::after{content:"Today";margin-left:10px;font:600 11px In
 </main>
 
 <footer class="band end"><div class="wrap">
-  <div class="cta" data-r>
+  <div class="cta">
     <h2 id="endTitle"></h2>
-    <div class="btns"><a class="btn primary" href="#book" id="endBook"></a><a class="btn glass" id="endCall" href="#"></a></div>
+    <div class="btns"><a class="btn primary" id="endCall" href="#"></a><a class="btn onink" href="#book" id="endBook"></a></div>
   </div>
   <div class="base"><span id="foot"></span><span>Website and Google profile by Driftmark · <a href="CREDITS.md">Photo credits</a></span></div>
 </div></footer>
@@ -452,59 +394,56 @@ tr.today td:first-child::after{content:"Today";margin-left:10px;font:600 11px In
 
 <script>
 {
-document.documentElement.classList.add('js');
 const wk=(a,b,sat,sun)=>[['Monday',a,b],['Tuesday',a,b],['Wednesday',a,b],['Thursday',a,b],['Friday',a,b],['Saturday',...sat],['Sunday',...sun]];
 const SITES={
-repair:{name:'Hilltop Auto Repair',mark:'M8 22h16M11 22v-9l5-4 5 4v9',pos:'30% 40%',posD:'62% 50%',
-  rating:'4.9 from 214 Google reviews',title:'Honest repairs. <em>Done&nbsp;right</em> the first time.',
-  lead:'Brakes, diagnostics, suspension and maintenance for domestic, Japanese and European cars in Waldorf. You approve a clear price before any work starts.',
-  phone:'(301) 555-0142',tel:'+13015550142',book:'Get a free quote',navSvc:'Services',
-  card:'<small>Next opening</small><b>Today, 2:30 pm</b><span>Brake check or diagnostic. Most repairs finished the same day.</span>',
-  trust:[['Same day','for most repairs'],['12 mo','parts and labor warranty'],['18 yrs','serving Charles County'],['4.9★','214 Google reviews']],
-  svcEyebrow:'Services',svcTitle:'Everything your car needs, <em>under one roof</em>',svcLead:'One shop for the whole car. Most jobs are done the same day or the next.',svcLink:'Ask about your car',
-  cards:[['Brakes','Pads, rotors, calipers and fluid. Free brake check with any visit.','$149'],['Check engine light','We scan it, find the cause and explain it in plain English before fixing anything.','$89'],['Oil and maintenance','Synthetic oil changes, filters, fluids and factory service schedules.','$59'],['Suspension and steering','Struts, shocks, control arms, tie rods and alignment.','$199'],['A/C and heating','Leak checks, recharge, compressors and blower motors.','$129'],['Performance and mods','Intakes, exhausts and lowering springs, installed and torqued to spec.','']],
-  menuTitle:'Common jobs',menuNote:'Typical prices for most sedans and SUVs. Your quote is exact.',
+repair:{name:'Hilltop Auto Repair',tag:'Crain Highway, Waldorf',strip:'Crain Highway, Waldorf, MD',pos:'30% 40%',posD:'62% 50%',
+  rating:'4.9 from 214 Google reviews',title:'Brakes, check engine lights and oil changes in Waldorf.',
+  lead:'Family-run shop on Crain Highway. We look at the car, text you the price, and do not start until you say yes.',
+  phone:'(301) 555-0142',tel:'+13015550142',book:'Get a free quote',navSvc:'Services and prices',
+  trust:[['Same day','on most repairs'],['12 months','parts and labor on every job'],['18 years','working on cars in Charles County']],
+  svcTitle:'What we fix and what it costs',svcLead:'Starting prices for most sedans and small SUVs. Your quote is exact, and you get it before we start.',svcLink:'Ask about your car',
+  cards:[['Brakes','Pads, rotors, calipers and fluid. We check your brakes free any time the car is in.','$149'],['Check engine light','We scan it, find the cause and explain it in plain English before fixing anything.','$89'],['Oil and maintenance','Synthetic oil changes, filters, fluids and factory service schedules.','$59'],['Suspension and steering','Struts, shocks, control arms, tie rods and alignment.','$199'],['A/C and heating','Leak checks, recharge, compressors and blower motors.','$129'],['Performance and mods','Intakes, exhausts and lowering springs, installed and torqued to spec.','']],
+  menuTitle:'Common jobs',menuNote:'Typical prices. Trucks and European cars can run a little more.',
   menu:[['Synthetic oil change','$59'],['Front brake pads','$149'],['Pads and rotors, per axle','$329'],['Battery, installed','$189'],['Four-wheel alignment','$109'],['A/C recharge','$129'],['Coolant flush','$119'],['Maryland state inspection','$90']],
-  procTitle:'From strange noise to <em>fixed</em>, in four steps',
-  steps:[['Tell us what is wrong','Call, text or send the form. A real person answers.'],['We find the cause','A proper diagnosis, with photos of the worn parts sent to your phone.'],['You approve the price','A written quote by text. Nothing starts until you say yes.'],['Drive away covered','Repaired, road-tested and backed for 12 months.']],
-  workEyebrow:'Inside the shop',workTitle:'Careful work, <em>clean bays</em>',
+  procTitle:'What happens when you call',
+  steps:[['Tell us what is wrong.','Call, text or send the form. A person answers, not a menu.'],['We find the cause.','A real diagnosis, with photos of the worn parts sent to your phone.'],['You approve the price.','A written quote by text. Nothing starts until you say yes.'],['You pick it up.','Repaired, road-tested and covered for 12 months.']],
+  workTitle:'Inside the shop',
   shots:[['Engine diagnostics','Honda Accord','A technician leaning into an engine bay'],['Belts and timing','Ford F-150','Close view of engine belts and pulleys'],['Ready for pickup','Toyota C-HR','Front corner of a finished car in the shop']],
   heroAlt:'A mechanic working under the hood of a car in the shop',
-  revTitle:'Drivers who <em>come back</em>',score:'4.9',scoreT:'214 Google reviews',
+  revTitle:'What customers say',score:'4.9',scoreT:'from 214 Google reviews',
   quotes:[['They texted me a photo of the worn pads and the price before touching anything. Done by lunch and exactly what they quoted.','Marcus T.','Waldorf · Brakes'],['Another shop wanted $1,400. Hilltop found a loose sensor connector and charged me for the diagnostic. I will not go anywhere else.','Renee A.','La Plata · Check engine light'],['Fast, friendly, and they actually explain things. Dropped my truck off at 8 and picked it up after work.','Devon K.','White Plains · Suspension']],
-  faqTitle:'Questions, <em>answered</em>',
-  faqs:[['Do I need an appointment?','Walk-ins are welcome for oil changes and quick checks. For anything bigger, book ahead and we will have a bay and the parts ready.'],['How long will my repair take?','Most brake, maintenance and diagnostic jobs are done the same day. If a part has to be ordered, we tell you up front and keep you posted by text.'],['Do you work on European cars?','Yes. We service BMW, Mercedes, Audi and VW along with domestic and Japanese makes, with the right scan tools for each.'],['What does the warranty cover?','Every repair is covered for 12 months on both parts and labor. If something we fixed fails in that time, we make it right.']],
-  bookEyebrow:'Free quote',qTitle:'Tell us what the car is <em>doing</em>',qLead:'We reply with a price range and the soonest opening, usually the same day.',reply:'Same day',send:'Send my request',
+  faqTitle:'Common questions',
+  faqs:[['Do I need an appointment?','Walk-ins are fine for oil changes and quick checks. For anything bigger, call ahead so we have a bay and the parts ready.'],['How long will my repair take?','Most brake, maintenance and diagnostic jobs are done the same day. If a part has to be ordered, we tell you up front and text you when it lands.'],['Do you work on European cars?','Yes. BMW, Mercedes, Audi and VW, along with domestic and Japanese makes. We have the scan tools for each.'],['What does the warranty cover?','Every repair is covered for 12 months, parts and labor. If something we fixed fails in that time, we fix it again at no charge.']],
+  qTitle:'Tell us what the car is doing',qLead:'We text back a price range and the soonest opening, usually the same day.',reply:'Same day',send:'Send my request',
   vehPh:'2016 Honda Civic',msgPh:'Grinding noise when braking, started last week.',
   svcOpts:['Brakes','Check engine light','Oil and maintenance','Suspension and steering','A/C and heating','Performance and mods','Something else'],
   hours:wk('7:30 am – 6:00 pm',[7.5,18],['8:00 am – 2:00 pm',[8,14]],['Closed',null]),
   area:['Waldorf','St. Charles','White Plains','La Plata','Bryans Road','Indian Head'],home:'Waldorf',addr:'Sample shop on Crain Highway, Waldorf, MD. Your address and a live Google map go here.',
-  endTitle:'Hear a noise? <em>Bring it in.</em>'},
-detail:{name:'Riverside Shine',mark:'M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z',pos:'42% 30%',posD:'40% 30%',
-  rating:'5.0 from 96 Google reviews',title:'Showroom shine, <em>at your driveway.</em>',
-  lead:'Hand washes, deep interior cleans, paint correction and ceramic coatings across Southern Maryland. We come to you, fully equipped.',
-  phone:'(240) 555-0187',tel:'+12405550187',book:'Book a detail',navSvc:'Packages',
-  card:'<small>This week</small><b>3 openings left</b><span>Mobile slots in Indian Head, Waldorf and La Plata.</span>',
-  trust:[['Mobile','we bring water and power'],['600+','vehicles detailed'],['5.0★','96 Google reviews'],['Insured','and fully equipped']],
-  svcEyebrow:'Packages',svcTitle:'Three ways to <em>fall back in love</em> with your car',svcLead:'Prices are for sedans. SUVs and trucks are a little more, and every quote is confirmed before we start.',svcLink:'Not sure? Ask us',
-  tiers:[['Express','$69','90 minutes','A proper hand wash for a car that is already in good shape.',['Foam hand wash and dry','Wheels, tires and glass','Interior vacuum and wipe-down','Spray sealant']],['Signature','$249','4 to 5 hours','Our full detail, inside and out. The one most people book.',['Everything in Express','Clay bar and 6-month sealant','Seats and carpets shampooed','Leather cleaned and conditioned','Engine bay wipe-down'],'Most booked'],['Ceramic','$899','1 to 2 days','Paint correction and a ceramic coating for years of gloss.',['Everything in Signature','One-step machine polish','3-year ceramic coating','Wheels and glass coated','Free wash at 30 days']]],
+  endTitle:'Hear a noise? Bring it in.'},
+detail:{name:'Riverside Shine',tag:'Mobile detailing · Indian Head, MD',strip:'Mobile. We come to you.',pos:'42% 30%',posD:'40% 30%',
+  rating:'5.0 from 96 Google reviews',title:'Mobile detailing in Indian Head, Waldorf and La Plata.',
+  lead:'We come to your house or your job with our own water and power. Hand washes, interior deep cleans, paint correction and ceramic coatings.',
+  phone:'(240) 555-0187',tel:'+12405550187',book:'Book a detail',navSvc:'Packages and prices',
+  trust:[['We bring','our own water and power'],['600+ vehicles','detailed since 2021'],['Insured,','and you pay when you are happy']],
+  svcTitle:'Packages and prices',svcLead:'Prices are for sedans. SUVs and trucks are a little more. We confirm the price before we start.',svcLink:'Not sure which one? Ask us',
+  tiers:[['Express','$69','About 90 minutes','A proper hand wash for a car that is already in decent shape.',['Foam hand wash and dry','Wheels, tires and glass','Interior vacuum and wipe-down','Spray sealant']],['Signature','$249','4 to 5 hours','The full detail, inside and out. This is the one most people book.',['Everything in Express','Clay bar and 6-month sealant','Seats and carpets shampooed','Leather cleaned and conditioned','Engine bay wipe-down'],'Most booked'],['Ceramic','$899','1 to 2 days','Paint correction and a ceramic coating, for people keeping the car a while.',['Everything in Signature','One-step machine polish','3-year ceramic coating','Wheels and glass coated','Free wash at 30 days']]],
   menuTitle:'Add-ons',menuNote:'Add to any package when you book.',
   menu:[['Pet hair removal','$40'],['Odor and ozone treatment','$60'],['Headlight restoration','$80'],['Engine bay detail','$50'],['Paint correction, two-step','$399'],['Fleet and dealer service','Quote']],
-  procTitle:'A detail that <em>fits your day</em>',
-  steps:[['Pick a package','Book online or text us a photo of the car for a quote.'],['We come to you','Home or work. We bring our own water, power and products.'],['We get to work','Careful, by hand, with before and after photos of every job.'],['Enjoy the finish','Pay when you are happy. We remind you when the next one is due.']],
-  workEyebrow:'Recent work',workTitle:'The finish <em>speaks for itself</em>',
+  procTitle:'How a mobile detail works',
+  steps:[['Pick a package.','Book here, or text us a photo of the car for a quote.'],['We come to you.','Home or work. We bring our own water, power and products.'],['We do the work by hand.','You get before and after photos of every job.'],['Pay when you are happy.','We send a reminder when the next one is due.']],
+  workTitle:'Recent work',
   shots:[['Interior detail','Mercedes S-Class','A spotless leather car interior'],['Foam hand wash','Signature package','Hand washing a foam-covered car door'],['Paint correction','Two-step polish','Machine polishing the hood of a car']],
   heroAlt:'A detailer machine-polishing a glossy black car',
-  revTitle:'People <em>book again</em>',score:'5.0',scoreT:'96 Google reviews',
+  revTitle:'What customers say',score:'5.0',scoreT:'from 96 Google reviews',
   quotes:[['My truck had three years of dog and job site in it. It came back looking better than the day I bought it.','Tasha W.','Indian Head · Signature'],['He showed up on time at my office, set up in the lot, and the car was done before my last meeting.','Brian M.','Waldorf · Express'],['The ceramic coating is unreal. Water just falls off, and washing it takes ten minutes now.','Alicia R.','La Plata · Ceramic']],
-  faqTitle:'Before you <em>book</em>',
+  faqTitle:'Before you book',
   faqs:[['Do you need water or power from me?','No. The van carries its own water tank and generator, so we can work in a driveway, a parking lot or at your office.'],['How long does a detail take?','Express takes about 90 minutes and Signature four to five hours. Ceramic coatings need one to two days, usually at our shop.'],['What if it rains?','We watch the forecast and text you the day before. If the weather turns, we move you to the next open slot at no charge.'],['How long does a ceramic coating last?','Our standard coating is rated for three years with normal washing. We include a free wash at 30 days to check how it has cured.']],
-  bookEyebrow:'Booking',qTitle:'Book your <em>detail</em>',qLead:'Tell us the vehicle and what you want done. We reply with a price and open times, usually within a few hours.',reply:'Within a few hours',send:'Request my booking',
+  qTitle:'Book a detail',qLead:'Tell us the vehicle and what you want done. We text back a price and open times, usually within a few hours.',reply:'Within a few hours',send:'Request my booking',
   vehPh:'2021 Ford F-150',msgPh:'Dog hair in the back seat, want it ready by Friday.',
   svcOpts:['Express','Signature','Ceramic','Add-ons only','Fleet and dealer','Not sure yet'],
   hours:wk('8:00 am – 6:00 pm',[8,18],['8:00 am – 4:00 pm',[8,16]],['By appointment',null]),
   area:['Indian Head','Bryans Road','Accokeek','Waldorf','La Plata','Port Tobacco'],home:'Indian Head',addr:'Mobile service across Charles County. Shop drop-off address and a live Google map go here.',
-  endTitle:'Ready for that <em>new-car feeling?</em>'}
+  endTitle:'Want it clean by the weekend?'}
 };
 // Rough town positions on a 640 x 380 canvas. [x, y, label side]
 const TOWNS={'Indian Head':[118,186,'r'],'Bryans Road':[236,128,'l'],'Accokeek':[330,64,'r'],'Waldorf':[470,118,'r'],'St. Charles':[512,176,'r'],'White Plains':[452,214,'l'],'La Plata':[404,304,'r'],'Port Tobacco':[318,336,'l']};
@@ -512,7 +451,6 @@ const ROADS=[['Indian Head','Bryans Road','Accokeek'],['Accokeek','Waldorf'],['W
 const $=id=>document.getElementById(id);
 const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let io;
 function drawMap(s,wide){
   const X=x=>wide?x:Math.round(5+.55*x),W=wide?640:360;
   const p=n=>{const [x,y,side]=TOWNS[n];return [X(x),y,!wide&&n==='St. Charles'?'l':side]},on=n=>s.area.includes(n);
@@ -529,71 +467,63 @@ function drawMap(s,wide){
   $('map').innerHTML=h;
 }
 function proof(s,key,I){
-  if(key==='detail')return `<div class="ba" data-r id="ba"><img src="${I}why.jpg" alt="A freshly detailed black car on a polished floor" loading="lazy"><div class="before"><img src="${I}why.jpg" alt="" loading="lazy"></div><div class="bar"></div><span class="lab l">Before</span><span class="lab r">After</span><input type="range" min="4" max="96" value="50" aria-label="Drag to compare before and after"></div>
-  <div data-r><div class="eyebrow">Before and after</div><h2>Drag to see the <em>difference</em></h2><p class="sub">Every job is photographed before we start and when we finish, and the photos are sent to you with the receipt.</p>
-  <ul class="checks"><li><b>Two-bucket hand wash</b><span>No brushes and no tunnel swirls. Your paint is only touched with clean mitts.</span></li><li><b>Products that last</b><span>Sealants and coatings chosen for Maryland road salt and summer sun.</span></li><li><b>Reminders, not guesswork</b><span>A text the day before, and a nudge when your next detail is due.</span></li></ul>
+  if(key==='detail')return `<div class="ba" id="ba"><img src="${I}why.jpg" alt="A freshly detailed black car on a polished floor" loading="lazy"><div class="before"><img src="${I}why.jpg" alt="" loading="lazy"></div><div class="bar"></div><span class="lab l">Before</span><span class="lab r">After</span><input type="range" min="4" max="96" value="50" aria-label="Drag to compare before and after"></div>
+  <div><h2>Before and after</h2><p class="sub">Drag the line. We photograph every job before we start and when we finish, and send you both with the receipt.</p>
+  <ul class="checks"><li><b>Two-bucket hand wash</b><span>No brushes and no tunnel swirls. Clean mitts only.</span></li><li><b>Products that hold up here</b><span>Sealants and coatings picked for Maryland road salt and summer sun.</span></li><li><b>A text the day before</b><span>And a reminder when your next detail is due.</span></li></ul>
   <p class="note">Illustration made from one sample photo. Your site uses real before and after photos of your work.</p></div>`;
-  return `<div class="photo" data-r><img src="${I}why.jpg" alt="A bright, clean repair shop with cars on lifts" loading="lazy"><div class="ticket" aria-label="Sample quote sent by text"><div class="th"><span>Quote 1042 · 2017 Honda CR-V</span><span>10:42 am</span></div><div class="tr"><span>Front pads and rotors</span><span>$329</span></div><div class="tr"><span>Brake fluid flush</span><span>$89</span></div><div class="tr"><span>Tire rotation</span><span>Free</span></div><div class="tt"><span>Total, out the door</span><span>$418</span></div><div class="ok">Approved by text. Ready at 3:15 pm.</div></div></div>
-  <div data-r><div class="eyebrow">Why us</div><h2>No surprises on the <em>bill</em></h2><p class="sub">You see the problem, the price and the pickup time on your phone before we pick up a wrench.</p>
+  return `<div class="photo"><img src="${I}why.jpg" alt="A bright, clean repair shop with cars on lifts" loading="lazy"><div class="ticket" aria-label="Sample quote sent by text"><div class="th"><span>Quote 1042 · 2017 Honda CR-V</span><span>10:42 am</span></div><div class="tr"><span>Front pads and rotors</span><span>$329</span></div><div class="tr"><span>Brake fluid flush</span><span>$89</span></div><div class="tr"><span>Tire rotation</span><span>Free</span></div><div class="tt"><span>Total, out the door</span><span>$418</span></div><div class="ok">Approved by text. Ready at 3:15 pm.</div></div></div>
+  <div><h2>No surprises on the bill</h2><p class="sub">You see the problem, the price and the pickup time on your phone before we pick up a wrench.</p>
   <ul class="checks"><li><b>Quote first, always</b><span>A written price by text. No work starts until you approve it.</span></li><li><b>Photos of the problem</b><span>We send pictures of the worn parts so you can see it for yourself.</span></li><li><b>12-month parts and labor warranty</b><span>If something we fixed fails within a year, we make it right.</span></li></ul></div>`;
 }
 function render(key){
   const s=SITES[key],I='img/'+key+'-',wide=matchMedia('(min-width:861px)').matches;
   document.body.dataset.site=key;
   $('b-repair').setAttribute('aria-pressed',key==='repair');$('b-detail').setAttribute('aria-pressed',key==='detail');
-  $('shopName').textContent=s.name;$('logoMark').setAttribute('d',s.mark);
+  $('shopName').textContent=s.name;$('shopTag').textContent=s.tag||'';$('stripAddr').textContent=s.strip||'';
   $('heroM').src=I+'hero-m.jpg';$('heroM').alt=s.heroAlt;$('heroD').srcset=key==='repair'?I+'hero-d.jpg':I+'hero-m.jpg';
   document.querySelector('.hero-media').style.setProperty('--pos',wide?s.posD:s.pos);
-  $('ratingT').textContent=s.rating;$('title').innerHTML=s.title;$('lead').textContent=s.lead;$('heroCard').innerHTML=s.card;
+  $('ratingT').textContent=s.rating;$('title').innerHTML=s.title;$('lead').textContent=s.lead;
   for(const id of['heroBook','navBook','barBook','endBook'])$(id).textContent=s.book;
   $('navSvc').textContent=s.navSvc;
   for(const id of['callBtn','navCall','barCall','cPhone','faqPhone','endCall'])$(id).href='tel:'+s.tel;
   $('callBtn').querySelector('.ph').textContent=s.phone;$('navCall').textContent=s.phone;$('faqPhone').textContent=s.phone;$('cPhone').querySelector('b').textContent=s.phone;$('endCall').textContent='Call '+s.phone;
-  $('trust').innerHTML=s.trust.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
-  $('svcEyebrow').textContent=s.svcEyebrow;$('svcTitle').innerHTML=s.svcTitle;$('svcLead').textContent=s.svcLead;$('svcLink').textContent=s.svcLink;
+  $('trust').innerHTML=s.trust.map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('');
+  $('svcTitle').innerHTML=s.svcTitle;$('svcLead').textContent=s.svcLead;$('svcLink').textContent=s.svcLink;
   $('cards').innerHTML=s.tiers
-    ?s.tiers.map(([n,p,t,d,f,tag],i)=>`<article class="card tier${tag?' feat':''}" data-r style="--i:${i}">${tag?`<span class="tag">${tag}</span>`:''}<h3>${n}</h3><div class="big"><b>${p}</b>from · ${t}</div><p>${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${tag?'primary':'line'}" href="#book">Book ${n}</a></article>`).join('')
-    :s.cards.map(([n,d,p],i)=>`<article class="card" data-r style="--i:${i%3}"><span class="num">0${i+1}</span><h3>${n}</h3><p>${d}</p><div class="price"><span>${p?'Starting at':'Built to order'}</span><b>${p||'Quote'}</b></div></article>`).join('');
+    ?s.tiers.map(([n,p,t,d,f,tag])=>`<article class="row tier"><div><h3>${n}${tag?`<span class="tag">${tag}</span>`:''}</h3><p class="meta">${t}</p><p>${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="tlink" href="#book">Book ${n}</a></div><div class="pr"><b>${p}</b><small>and up</small></div></article>`).join('')
+    :s.cards.map(([n,d,p])=>`<article class="row"><div><h3>${n}</h3><p>${d}</p></div><div class="pr">${p?'from '+p:'Ask us'}</div></article>`).join('');
   $('menuTitle').textContent=s.menuTitle;$('menuNote').textContent=s.menuNote;
   $('menu').innerHTML=s.menu.map(([n,p])=>`<div><dt>${n}</dt><dd>${p}</dd></div>`).join('');
   $('procTitle').innerHTML=s.procTitle;
-  $('steps').innerHTML=s.steps.map(([b,t],i)=>`<div class="step" data-r style="--i:${i}"><h3>${b}</h3><p>${t}</p></div>`).join('');
-  $('workEyebrow').textContent=s.workEyebrow;$('workTitle').innerHTML=s.workTitle;
+  $('steps').innerHTML=s.steps.map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('');
+  $('workTitle').innerHTML=s.workTitle;
   const order=key==='detail'?['g2','hero-d','g1']:['g1','g2','g3'];
-  $('shots').innerHTML=s.shots.map(([c,m,a],i)=>`<figure class="shot" data-r style="--i:${i}"><img src="${I}${order[i]}.jpg" alt="${a}" loading="lazy"><figcaption><b>${c}</b><span>${m}</span></figcaption></figure>`).join('');
+  $('shots').innerHTML=s.shots.map(([c,m,a],i)=>`<figure class="shot"><img src="${I}${order[i]}.jpg" alt="${a}" loading="lazy"><figcaption><b>${c}.</b> ${m}</figcaption></figure>`).join('');
   $('proof').innerHTML=proof(s,key,I);
   const ba=$('ba');if(ba)ba.querySelector('input').addEventListener('input',e=>ba.style.setProperty('--p',e.target.value+'%'));
   $('revTitle').innerHTML=s.revTitle;$('scoreN').textContent=s.score;$('scoreT').textContent=s.scoreT;
-  $('quotes').innerHTML=s.quotes.map(([q,n,m],i)=>`<figure class="q" data-r style="--i:${i}"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“${q}”</blockquote><footer><span class="av" aria-hidden="true">${n[0]}</span><div><b>${n}</b><span>${m}</span></div></footer></figure>`).join('');
+  $('quotes').innerHTML=s.quotes.map(([q,n,m])=>`<figure class="q"><blockquote>“${q}”</blockquote><figcaption><b>${n}</b> · ${m}</figcaption></figure>`).join('');
   $('faqTitle').innerHTML=s.faqTitle;
   $('faqs').innerHTML=s.faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
-  $('bookEyebrow').textContent=s.bookEyebrow;$('qTitle').innerHTML=s.qTitle;$('qLead').textContent=s.qLead;$('cReply').textContent=s.reply;$('sendBtn').textContent=s.send;
+  $('qTitle').innerHTML=s.qTitle;$('qLead').textContent=s.qLead;$('cReply').textContent=s.reply;$('sendBtn').textContent=s.send;
   $('f-veh').placeholder=s.vehPh;$('f-msg').placeholder=s.msgPh;
   $('f-svc').innerHTML=s.svcOpts.map(o=>`<option>${esc(o)}</option>`).join('');
   const now=new Date(),today=days[now.getDay()],h=now.getHours()+now.getMinutes()/60;
   $('hours').innerHTML=s.hours.map(([d,t])=>`<tr class="${d===today?'today':''}"><td>${d}</td><td>${t}</td></tr>`).join('');
   const row=s.hours.find(r=>r[0]===today),span=row[2],open=span&&h>=span[0]&&h<span[1];
-  $('dot').className='dot'+(open?'':' closed');
   $('openText').textContent=open?'Open now until '+row[1].split('– ')[1]:(span?'Closed right now. Today: '+row[1]:'Sunday: '+row[1].toLowerCase());
   $('cToday').textContent=row[1];
-  $('area').innerHTML=s.area.map(a=>`<span>${a}</span>`).join('');$('addr').textContent=s.addr;
+  $('area').innerHTML='<b>We cover:</b> '+s.area.map(esc).join(', ')+'.';$('addr').textContent=s.addr;
   drawMap(s,wide);
   $('endTitle').innerHTML=s.endTitle;
   $('foot').textContent='© '+now.getFullYear()+' '+s.name+' · Fictional business for demonstration';
   document.title=s.name+' · Driftmark demo';
-  resetForm();watch();
-}
-function watch(){
-  const els=document.querySelectorAll('[data-r]:not(.in)');
-  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
-  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(e=>io.observe(e));
+  resetForm();
 }
 function resetForm(){$('fields').style.display='grid';$('done').style.display='none';$('err').textContent=''}
 function pick(key){
-  const go=()=>{render(key);scrollTo(0,0)};
   try{history.replaceState(null,'','#'+(key==='detail'?'detailing':'repair'))}catch(e){}
-  document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(go):go();
+  render(key);scrollTo(0,0);
 }
 $('b-repair').addEventListener('click',()=>pick('repair'));
 $('b-detail').addEventListener('click',()=>pick('detail'));
@@ -605,8 +535,9 @@ $('form').addEventListener('submit',e=>{
   $('fields').style.display='none';$('done').style.display='block';
 });
 $('again').addEventListener('click',()=>{$('form').reset();resetForm();$('f-name').focus()});
-addEventListener('scroll',()=>$('hdr').classList.toggle('stuck',scrollY>40),{passive:true});
 addEventListener('hashchange',()=>{if(location.hash==='#detailing')render('detail');else if(location.hash==='#repair')render('repair')});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>document.querySelector('.callbar').classList.toggle('on',!es[0].isIntersecting)).observe(document.querySelector('.hero .btns'));
+else document.querySelector('.callbar').classList.add('on');
 let wasWide=matchMedia('(min-width:861px)').matches;
 addEventListener('resize',()=>{const w=matchMedia('(min-width:861px)').matches;if(w!==wasWide){wasWide=w;render(document.body.dataset.site)}});
 render(location.hash==='#detailing'?'detail':'repair');
