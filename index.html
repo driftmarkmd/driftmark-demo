@@ -5,10 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Driftmark Shop Demo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonts are self-hosted (SIL Open Font License, see fonts/OFL.txt) so the page does not wait on Google.
+   The *Fallback faces are Arial resized to match each font, so nothing jumps when the real font arrives. */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Saira Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/saira-semi-condensed-600.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Saira Semi Condensed";font-weight:700;font-display:swap;src:url(fonts/saira-semi-condensed-700.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Barlow Fallback";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");size-adjust:91.27%;ascent-override:109.57%;descent-override:21.91%;line-gap-override:0%}
+@font-face{font-family:"Barlow Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:89.17%;ascent-override:112.14%;descent-override:22.43%;line-gap-override:0%}
+@font-face{font-family:"Barlow Condensed Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:71.82%;ascent-override:139.24%;descent-override:27.85%;line-gap-override:0%}
+@font-face{font-family:"Saira Semi Condensed Fallback";font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");size-adjust:84.86%;ascent-override:134.34%;descent-override:51.85%;line-gap-override:0%}
 /* Two fictional shops, one build. Meant to read like a real local shop's site, not a template:
    phone number and hours up top, plain headings, a price list instead of a card grid,
    photos shown as photos with captions, flat colour, square corners, no effects.
@@ -16,9 +30,9 @@
    DETAILING: black and yellow. Saira Semi Condensed. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-body[data-site=repair]{--bg:#fff;--surface:#fff;--ink:#16181b;--soft:#565c63;--line:#d6d6d0;--wash:#f1f1ed;--deep:#16181b;--brand:#c8271a;--brand-dk:#a51e13;--brand-ink:#fff;--accent:#c8271a;--star:#d99a00;--display:"Barlow Condensed",Barlow,sans-serif}
-body[data-site=detail]{--bg:#0d0d0d;--surface:#171717;--ink:#f3f3f0;--soft:#a5a5a0;--line:#2c2c2a;--wash:#141414;--deep:#000;--brand:#ffd400;--brand-dk:#e6bf00;--brand-ink:#111;--accent:#ffd400;--star:#ffd400;--display:"Saira Semi Condensed",Barlow,sans-serif;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Barlow Fallback",system-ui,sans-serif;overflow-x:clip}
+body[data-site=repair]{--bg:#fff;--surface:#fff;--ink:#16181b;--soft:#565c63;--line:#d6d6d0;--wash:#f1f1ed;--deep:#16181b;--brand:#c8271a;--brand-dk:#a51e13;--brand-ink:#fff;--accent:#c8271a;--star:#d99a00;--display:"Barlow Condensed","Barlow Condensed Fallback",sans-serif}
+body[data-site=detail]{--bg:#0d0d0d;--surface:#171717;--ink:#f3f3f0;--soft:#a5a5a0;--line:#2c2c2a;--wash:#141414;--deep:#000;--brand:#ffd400;--brand-dk:#e6bf00;--brand-ink:#111;--accent:#ffd400;--star:#ffd400;--display:"Saira Semi Condensed","Saira Semi Condensed Fallback",sans-serif;color-scheme:dark}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance}
 [data-site=repair] :is(h1,h2){text-transform:uppercase;line-height:.95;letter-spacing:.005em}
@@ -28,7 +42,7 @@ h1{font-size:clamp(42px,11.2vw,88px)}
 h2{font-size:clamp(34px,5vw,52px)}
 [data-site=detail] h2{font-size:clamp(28px,4vw,42px)}
 :is(h1,h2) em{font-style:normal}
-h3{font:700 19px/1.25 Barlow,sans-serif}
+h3{font:700 19px/1.25 Barlow,"Barlow Fallback",sans-serif}
 a{color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit}
@@ -60,15 +74,15 @@ header .wrap{display:flex;align-items:center;gap:16px 28px;min-height:76px}
 .logo{text-decoration:none;display:grid;gap:3px;margin-right:auto;font:700 27px/.95 var(--display);padding:12px 0}
 [data-site=repair] .logo{text-transform:uppercase;letter-spacing:.01em}
 [data-site=detail] .logo{font-size:23px;line-height:1}
-.logo small{font:500 13px/1.2 Barlow,sans-serif;color:var(--soft);text-transform:none;letter-spacing:0}
+.logo small{font:500 13px/1.2 Barlow,"Barlow Fallback",sans-serif;color:var(--soft);text-transform:none;letter-spacing:0}
 nav{display:flex;gap:24px;font-size:16px;font-weight:500}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
-.hphone{font:700 21px/1 Barlow,sans-serif;text-decoration:none;white-space:nowrap;color:var(--accent)}
+.hphone{font:700 21px/1 Barlow,"Barlow Fallback",sans-serif;text-decoration:none;white-space:nowrap;color:var(--accent)}
 [data-site=detail] .hphone{color:var(--ink)}
 
 /* buttons: flat, squared */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 24px;border-radius:4px;font:700 17px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 24px;border-radius:4px;font:700 17px Barlow,"Barlow Fallback",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
 .btn.sm{min-height:44px;padding:0 16px;font-size:16px}
 .btn.primary{background:var(--brand);color:var(--brand-ink)}
 .btn.primary:hover{background:var(--brand-dk)}
@@ -108,7 +122,7 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-u
 .row.tier ul{margin:10px 0 0;padding:0 0 0 18px;font-size:16px;color:var(--soft)}
 .row.tier li{padding:1px 0}
 .row.tier .tlink{display:inline-block;margin-top:12px}
-.tag{font:700 12.5px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--brand);color:var(--brand-ink);padding:4px 7px 3px;border-radius:2px;margin-left:8px;vertical-align:4px;white-space:nowrap}
+.tag{font:700 12.5px/1 Barlow,"Barlow Fallback",sans-serif;text-transform:uppercase;letter-spacing:.04em;background:var(--brand);color:var(--brand-ink);padding:4px 7px 3px;border-radius:2px;margin-left:8px;vertical-align:4px;white-space:nowrap}
 .menu{margin-top:36px}
 .menu h3 small{display:block;color:var(--soft);font-size:15px;font-weight:400;margin-top:4px}
 .menu dl{margin:14px 0 0;columns:2;column-gap:44px}
@@ -144,8 +158,8 @@ nav a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-u
 .ba .before img{filter:saturate(.3) brightness(.86) contrast(.72) sepia(.28) blur(.4px)}
 .ba .before::after{content:"";position:absolute;inset:0;background:rgba(150,135,110,.24)}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--brand);transform:translateX(-1.5px);pointer-events:none}
-.ba .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:4px;background:var(--brand);color:var(--brand-ink);font:700 18px/44px Barlow,sans-serif;text-align:center;transform:translate(-50%,-50%)}
-.ba .lab{position:absolute;top:12px;font:700 12.5px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#000;padding:6px 8px 5px;border-radius:2px;pointer-events:none}
+.ba .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:4px;background:var(--brand);color:var(--brand-ink);font:700 18px/44px Barlow,"Barlow Fallback",sans-serif;text-align:center;transform:translate(-50%,-50%)}
+.ba .lab{position:absolute;top:12px;font:700 12.5px/1 Barlow,"Barlow Fallback",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#000;padding:6px 8px 5px;border-radius:2px;pointer-events:none}
 .ba .lab.l{left:12px}.ba .lab.r{right:12px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .photo{position:relative;padding-bottom:56px}
@@ -191,7 +205,7 @@ details p{color:var(--soft);padding:0 30px 20px 0;max-width:60ch}
 form{background:#fff;color:#16181b;border-radius:4px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
 [data-site=detail] form{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
-input,select,textarea{font:17px Barlow,sans-serif;color:inherit;background:#fff;border:1.5px solid #8b9097;border-radius:3px;padding:11px 12px;min-height:50px;width:100%}
+input,select,textarea{font:17px Barlow,"Barlow Fallback",sans-serif;color:inherit;background:#fff;border:1.5px solid #8b9097;border-radius:3px;padding:11px 12px;min-height:50px;width:100%}
 [data-site=detail] :is(input,select,textarea){background:#0d0d0d;border-color:#55554f}
 :is(input,select,textarea):focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
 textarea{min-height:92px;resize:vertical}
@@ -199,6 +213,7 @@ textarea{min-height:92px;resize:vertical}
 .err{color:#b3261e;font-size:15px;min-height:1em}
 [data-site=detail] .err{color:#ff9c8f}
 .fine{font-size:14px;color:#6b7178}
+[data-site=detail] .fine{color:#8d929a}
 .done{display:none;padding:28px 0}
 .done h3{font-size:24px;margin-bottom:8px}
 .done p{color:#565c63;margin-bottom:18px}
@@ -467,11 +482,11 @@ function drawMap(s,wide){
   $('map').innerHTML=h;
 }
 function proof(s,key,I){
-  if(key==='detail')return `<div class="ba" id="ba"><img src="${I}why.jpg" alt="A freshly detailed black car on a polished floor" loading="lazy"><div class="before"><img src="${I}why.jpg" alt="" loading="lazy"></div><div class="bar"></div><span class="lab l">Before</span><span class="lab r">After</span><input type="range" min="4" max="96" value="50" aria-label="Drag to compare before and after"></div>
+  if(key==='detail')return `<div class="ba" id="ba"><img src="${I}why.webp" alt="A freshly detailed black car on a polished floor" loading="lazy"><div class="before"><img src="${I}why.webp" alt="" loading="lazy"></div><div class="bar"></div><span class="lab l">Before</span><span class="lab r">After</span><input type="range" min="4" max="96" value="50" aria-label="Drag to compare before and after"></div>
   <div><h2>Before and after</h2><p class="sub">Drag the line. We photograph every job before we start and when we finish, and send you both with the receipt.</p>
   <ul class="checks"><li><b>Two-bucket hand wash</b><span>No brushes and no tunnel swirls. Clean mitts only.</span></li><li><b>Products that hold up here</b><span>Sealants and coatings picked for Maryland road salt and summer sun.</span></li><li><b>A text the day before</b><span>And a reminder when your next detail is due.</span></li></ul>
   <p class="note">Illustration made from one sample photo. Your site uses real before and after photos of your work.</p></div>`;
-  return `<div class="photo"><img src="${I}why.jpg" alt="A bright, clean repair shop with cars on lifts" loading="lazy"><div class="ticket" aria-label="Sample quote sent by text"><div class="th"><span>Quote 1042 · 2017 Honda CR-V</span><span>10:42 am</span></div><div class="tr"><span>Front pads and rotors</span><span>$329</span></div><div class="tr"><span>Brake fluid flush</span><span>$89</span></div><div class="tr"><span>Tire rotation</span><span>Free</span></div><div class="tt"><span>Total, out the door</span><span>$418</span></div><div class="ok">Approved by text. Ready at 3:15 pm.</div></div></div>
+  return `<div class="photo"><img src="${I}why.webp" alt="A bright, clean repair shop with cars on lifts" loading="lazy"><div class="ticket" aria-label="Sample quote sent by text"><div class="th"><span>Quote 1042 · 2017 Honda CR-V</span><span>10:42 am</span></div><div class="tr"><span>Front pads and rotors</span><span>$329</span></div><div class="tr"><span>Brake fluid flush</span><span>$89</span></div><div class="tr"><span>Tire rotation</span><span>Free</span></div><div class="tt"><span>Total, out the door</span><span>$418</span></div><div class="ok">Approved by text. Ready at 3:15 pm.</div></div></div>
   <div><h2>No surprises on the bill</h2><p class="sub">You see the problem, the price and the pickup time on your phone before we pick up a wrench.</p>
   <ul class="checks"><li><b>Quote first, always</b><span>A written price by text. No work starts until you approve it.</span></li><li><b>Photos of the problem</b><span>We send pictures of the worn parts so you can see it for yourself.</span></li><li><b>12-month parts and labor warranty</b><span>If something we fixed fails within a year, we make it right.</span></li></ul></div>`;
 }
@@ -480,7 +495,7 @@ function render(key){
   document.body.dataset.site=key;
   $('b-repair').setAttribute('aria-pressed',key==='repair');$('b-detail').setAttribute('aria-pressed',key==='detail');
   $('shopName').textContent=s.name;$('shopTag').textContent=s.tag||'';$('stripAddr').textContent=s.strip||'';
-  $('heroM').src=I+'hero-m.jpg';$('heroM').alt=s.heroAlt;$('heroD').srcset=key==='repair'?I+'hero-d.jpg':I+'hero-m.jpg';
+  $('heroM').src=I+'hero-m.webp';$('heroM').alt=s.heroAlt;$('heroD').srcset=key==='repair'?I+'hero-d.webp':I+'hero-m.webp';
   document.querySelector('.hero-media').style.setProperty('--pos',wide?s.posD:s.pos);
   $('ratingT').textContent=s.rating;$('title').innerHTML=s.title;$('lead').textContent=s.lead;
   for(const id of['heroBook','navBook','barBook','endBook'])$(id).textContent=s.book;
@@ -498,7 +513,7 @@ function render(key){
   $('steps').innerHTML=s.steps.map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('');
   $('workTitle').innerHTML=s.workTitle;
   const order=key==='detail'?['g2','hero-d','g1']:['g1','g2','g3'];
-  $('shots').innerHTML=s.shots.map(([c,m,a],i)=>`<figure class="shot"><img src="${I}${order[i]}.jpg" alt="${a}" loading="lazy"><figcaption><b>${c}.</b> ${m}</figcaption></figure>`).join('');
+  $('shots').innerHTML=s.shots.map(([c,m,a],i)=>`<figure class="shot"><img src="${I}${order[i]}.webp" alt="${a}" loading="lazy"><figcaption><b>${c}.</b> ${m}</figcaption></figure>`).join('');
   $('proof').innerHTML=proof(s,key,I);
   const ba=$('ba');if(ba)ba.querySelector('input').addEventListener('input',e=>ba.style.setProperty('--p',e.target.value+'%'));
   $('revTitle').innerHTML=s.revTitle;$('scoreN').textContent=s.score;$('scoreT').textContent=s.scoreT;
@@ -518,6 +533,9 @@ function render(key){
   $('endTitle').innerHTML=s.endTitle;
   $('foot').textContent='© '+now.getFullYear()+' '+s.name+' · Fictional business for demonstration';
   document.title=s.name+' · Driftmark demo';
+  document.querySelector('link[rel=icon]').href=key==='detail'
+    ?'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#111"/><text x="16" y="24" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="22" fill="#ffd400">R</text></svg>')
+    :'favicon.svg';
   resetForm();
 }
 function resetForm(){$('fields').style.display='grid';$('done').style.display='none';$('err').textContent=''}
