@@ -57,13 +57,21 @@ button{font:inherit}
 .headline{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 32px;margin-bottom:26px}
 .headline .note{margin:0}
 
-/* demo bar */
-.demo{background:#101114;color:#e9e9e6;padding:7px max(5vw,14px);font-size:14px}
+/* demo bar: Driftmark's own chrome, matches the hub (slate, Public Sans, purple mark). The shop below keeps its own look. */
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/public-sans-latin-wght-normal.woff2) format("woff2")}
+.demo{background:#2b2a3a;color:#d9d7e4;padding:7px max(5vw,14px);font:14px/1.4 "Public Sans",system-ui,sans-serif}
 .demo .wrap{display:flex;gap:8px 16px;align-items:center;justify-content:space-between}
-.demo b{color:#fff}
-.switch{display:flex;background:#22242a;border-radius:6px;padding:3px;flex:none}
-.switch button{font-weight:600;font-size:14px;border:0;background:none;color:#c9cbd1;padding:0 12px;min-height:34px;border-radius:4px;cursor:pointer}
-.switch button[aria-pressed=true]{background:#fff;color:#101114}
+.demo .who{display:flex;align-items:center;gap:9px}
+.demo .who svg{width:20px;height:20px;flex:none}
+.demo b{color:#fff;font-weight:600}
+.demo .more{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:#a78bfa;text-underline-offset:3px;white-space:nowrap;padding:12px 0}
+.demo .more:hover{text-decoration-color:#fff}
+.demo .dmend{display:flex;align-items:center;gap:6px 18px}
+.switch{display:flex;background:#3d3b52;border-radius:999px;padding:3px;flex:none}
+.switch button{font:600 14px/1 "Public Sans",system-ui,sans-serif;border:0;background:none;color:#d9d7e4;padding:0 14px;min-height:38px;border-radius:999px;cursor:pointer}
+.switch button[aria-pressed=true]{background:#fff;color:#2b2a3a}
+.switch button:focus-visible,.demo .more:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+@media(max-width:560px){.demo .more{display:none}}
 
 /* top strip + header */
 .strip{background:var(--deep);color:#fff;font-size:14.5px;padding:8px max(5vw,20px)}
@@ -280,10 +288,13 @@ tr.today td:first-child::after{content:" (today)";font-weight:500;color:var(--ac
 <body data-site="repair">
 
 <div class="demo"><div class="wrap">
-  <span><b>Driftmark demo.</b> <span class="dlong">A sample site. Your shop's name, photos, prices and reviews go here.</span></span>
-  <div class="switch" role="group" aria-label="Demo version">
-    <button type="button" id="b-repair" aria-pressed="true">Auto repair</button>
-    <button type="button" id="b-detail" aria-pressed="false">Detailing</button>
+  <span class="who"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h9.5a11 11 0 010 22H7z" fill="#7c5cff"/><path d="M7 21c5 0 6-10 12-10M7 26c7 0 8-10 15-10" fill="none" stroke="#2b2a3a" stroke-width="2.6" stroke-linecap="round"/></svg><span><b>Driftmark demo.</b> <span class="dlong">A sample site. Your shop's name, photos, prices and reviews go here.</span></span></span>
+  <div class="dmend">
+    <a class="more" href="https://driftmarkmd.com/#work">More examples</a>
+    <div class="switch" role="group" aria-label="Demo version">
+      <button type="button" id="b-repair" aria-pressed="true">Auto repair</button>
+      <button type="button" id="b-detail" aria-pressed="false">Detailing</button>
+    </div>
   </div>
 </div></div>
 
@@ -399,7 +410,7 @@ tr.today td:first-child::after{content:" (today)";font-weight:500;color:var(--ac
     <h2 id="endTitle"></h2>
     <div class="btns"><a class="btn primary" id="endCall" href="#"></a><a class="btn onink" href="#book" id="endBook"></a></div>
   </div>
-  <div class="base"><span id="foot"></span><span>Website and Google profile by Driftmark · <a href="CREDITS.md">Photo credits</a></span></div>
+  <div class="base"><span id="foot"></span><span>Website and Google profile by <a href="https://driftmarkmd.com/">Driftmark</a> · <a href="CREDITS.md">Photo credits</a></span></div>
 </div></footer>
 
 <div class="callbar">
